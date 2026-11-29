@@ -1,7 +1,7 @@
 // Only overrides live here. See defaults with `zed: open default settings`.
 {
   "cli_default_open_behavior": "existing_window",
-  "theme": { "mode": "light", "light": "Nord Light", "dark": "Nord Dark" },
+  "theme": { "mode": "system", "light": "GitHub Light", "dark": "Nord Dark" },
   "base_keymap": "VSCode",
   "buffer_font_family": "PragmataPro Mono Liga",
   "ui_font_family": ".SystemUIFont",
