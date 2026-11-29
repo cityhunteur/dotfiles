@@ -242,6 +242,7 @@ safe_symlink "$REPO_ROOT/.config/tmux/signal-light.conf" "$HOME/.config/tmux/sig
 safe_symlink "$REPO_ROOT/.config/tmux/signal-dark.conf" "$HOME/.config/tmux/signal-dark.conf"
 safe_symlink "$REPO_ROOT/.config/zsh/signal.zsh" "$HOME/.config/zsh/signal.zsh"
 safe_symlink "$REPO_ROOT/.config/zsh/tmux-symbols.zsh" "$HOME/.config/zsh/tmux-symbols.zsh"
+safe_symlink "$REPO_ROOT/.config/zsh/zed-worktrees.zsh" "$HOME/.config/zsh/zed-worktrees.zsh"
 safe_symlink "$REPO_ROOT/.config/atuin/config.toml" "$HOME/.config/atuin/config.toml"
 safe_symlink "$REPO_ROOT/.config/bat/config" "$HOME/.config/bat/config"
 safe_symlink "$REPO_ROOT/.config/helix/config.toml" "$HOME/.config/helix/config.toml"

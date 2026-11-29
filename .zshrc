@@ -170,6 +170,9 @@ function lk {
 # tmux session/window symbols: tmux_session_symbol, tmux_symbols
 [[ -r ~/.config/zsh/tmux-symbols.zsh ]] && source ~/.config/zsh/tmux-symbols.zsh
 
+# zw: fuzzy-find a git worktree and open it in Zed
+[[ -r ~/.config/zsh/zed-worktrees.zsh ]] && source ~/.config/zsh/zed-worktrees.zsh
+
 # k9s theme switching
 k9s_theme_dark() {
     sed -i '' 's/skin: .*/skin: nord/' "$HOME/Library/Application Support/k9s/config.yaml"
@@ -211,7 +214,7 @@ _evalcache mise activate zsh
 # FZF Configuration
 export FZF_DEFAULT_COMMAND='fd --type f'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS' --color=fg:#768390,bg:#24292e,hl:#cdd9e5 --color=fg+:#adbac7,bg+:#24292e,hl+:#f69d50 --color=info:#c69026,prompt:#539bf5,pointer:#986ee2 --color=marker:#57ab5a,spinner:#636e7b,header:#3c434d'
+# FZF_DEFAULT_OPTS (the Signal look) is set by ~/.config/zsh/signal.zsh, sourced below.
 # Keybindings (Ctrl-T, Alt-C) + fuzzy completion. Replaces the old oh-my-zsh
 # fzf plugin. Kept eager: fzf is fast and used constantly.
 _evalcache fzf --zsh
