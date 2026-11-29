@@ -1,0 +1,124 @@
+# GitHub Light, adapted to k9s using GitHub's Primer palette.
+# Palette: https://github.com/primer/github-vscode-theme
+foreground: &foreground "#24292f"
+background: &background "#ffffff"
+surface: &surface "#f6f8fa"
+selection: &selection "#ddf4ff"
+border: &border "#d0d7de"
+muted: &muted "#57606a"
+blue: &blue "#0969da"
+green: &green "#1a7f37"
+purple: &purple "#8250df"
+red: &red "#cf222e"
+yellow: &yellow "#9a6700"
+on_accent: &on_accent "#ffffff"
+
+k9s:
+  body:
+    fgColor: *foreground
+    bgColor: *background
+    logoColor: *blue
+    logoColorMsg: *foreground
+    logoColorInfo: *green
+    logoColorWarn: *yellow
+    logoColorError: *red
+  prompt:
+    fgColor: *foreground
+    bgColor: *background
+    suggestColor: *purple
+    border:
+      command: *blue
+      default: *border
+  help:
+    fgColor: *foreground
+    bgColor: *background
+    sectionColor: *green
+    keyColor: *blue
+    numKeyColor: *purple
+  info:
+    fgColor: *blue
+    sectionColor: *foreground
+    k9sRevColor: *purple
+    cpuColor: *green
+    memColor: *blue
+  dialog:
+    fgColor: *foreground
+    bgColor: *background
+    buttonFgColor: *foreground
+    buttonBgColor: *surface
+    buttonFocusFgColor: *on_accent
+    buttonFocusBgColor: *blue
+    labelFgColor: *purple
+    fieldFgColor: *foreground
+  frame:
+    border:
+      fgColor: *border
+      focusColor: *blue
+    menu:
+      fgColor: *foreground
+      keyColor: *blue
+      numKeyColor: *purple
+    crumbs:
+      fgColor: *foreground
+      bgColor: *surface
+      activeColor: *selection
+    status:
+      newColor: *blue
+      modifyColor: *purple
+      addColor: *green
+      pendingColor: *yellow
+      errorColor: *red
+      highlightColor: *blue
+      killColor: *muted
+      completedColor: *muted
+    title:
+      fgColor: *foreground
+      bgColor: *background
+      highlightColor: *blue
+      counterColor: *purple
+      filterColor: *green
+  views:
+    table:
+      fgColor: *foreground
+      bgColor: *background
+      cursorFgColor: *foreground
+      cursorBgColor: *selection
+      markColor: *green
+      header:
+        fgColor: *foreground
+        bgColor: *surface
+        sorterColor: *blue
+        selectedSortColumnColor: *purple
+    xray:
+      fgColor: *foreground
+      bgColor: *background
+      cursorColor: *selection
+      cursorTextColor: *foreground
+      graphicColor: *blue
+    charts:
+      bgColor: *background
+      dialBgColor: *background
+      chartBgColor: *background
+      focusFgColor: *on_accent
+      focusBgColor: *blue
+      defaultDialColors: [*blue, *red]
+      defaultChartColors: [*green, *red]
+      resourceColors:
+        cpu: [*blue, *purple]
+        mem: [*green, *yellow]
+    yaml:
+      keyColor: *blue
+      colonColor: *muted
+      valueColor: *foreground
+    picker:
+      mainColor: *foreground
+      focusColor: *blue
+      shortcutColor: *purple
+    logs:
+      fgColor: *foreground
+      bgColor: *background
+      indicator:
+        fgColor: *foreground
+        bgColor: *surface
+        toggleOnColor: *green
+        toggleOffColor: *muted
