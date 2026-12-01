@@ -29,7 +29,7 @@ global skin unless an explicit context skin or `K9S_SKIN` overrides it.
 | --- | --- | --- |
 | Terminal/status canvas | `#ECEFF4` | `#2E3440` |
 | Terminal cursor | `#171717` | `#F2F2F2` |
-| Starship prompt character | `#646464` on the canvas | `#88D8DE` on the canvas |
+| Starship prompt character | `#A6AFBC` on the canvas | `#8A8A8A` on the canvas |
 | tmux prefix marker | `#646464` | `#88D8DE` |
 | Starship and tmux primary text | `#646464` | `#F2F2F2` |
 | Starship divider | `#A6AFBC` | `#8A8A8A` |
@@ -40,9 +40,10 @@ global skin unless an explicit context skin or `K9S_SKIN` overrides it.
 
 Dark mode marks the active tmux window with an ice-cyan `▸`. In light mode
 the active tmux tab (window number, focused pane index when split, and window
-name) uses light text on charcoal. The Starship arrow, directory, branch, tool
+name) uses light text on charcoal. The Starship directory, branch, tool
 versions and inactive window names use charcoal on the canvas, as do the Helix
-status line and K9s command prompt. Split windows include their focused pane
+status line and K9s command prompt, while the Starship prompt arrow matches the
+divider rule in both modes. Split windows include their focused pane
 index, for example `2.1` for window 2, pane 1. Native text selection retains a
 readable paired treatment for copying text.
 

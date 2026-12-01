@@ -63,7 +63,8 @@ class AppearanceTests(unittest.TestCase):
         ghostty = dict(settings)
         ansi = dict(value.split("=", 1) for key, value in settings if key == "palette")
         helix = tomllib.loads((config / "helix/themes/signal-light.toml").read_text())
-        prompt = tomllib.loads((config / "starship.toml").read_text())["palettes"]["signal_light"]
+        starship = tomllib.loads((config / "starship.toml").read_text())
+        prompt = starship["palettes"]["signal_light"]
         yaml_data = runpy.run_path(str(ROOT / "scripts/install-terminal-appearance"))["yaml_data"]
         skin = yaml_data((config / "k9s/skins/signal-light.yaml").read_text())["k9s"]
         canvas = ghostty["background"].lower()
@@ -76,13 +77,15 @@ class AppearanceTests(unittest.TestCase):
             linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
             return sum(a * b for a, b in zip(linear, (0.2126, 0.7152, 0.0722), strict=True))
 
-        self.assertEqual(prompt["accent"], prompt["muted"])
+        self.assertEqual(starship["character"]["success_symbol"], "[❯](rule)")
+        self.assertEqual(starship["character"]["error_symbol"], "[✘ ](primary bold)[❯](rule)")
+        self.assertEqual(starship["character"]["vimcmd_symbol"], "[❮](rule)")
         listing_colours = [ansi[str(slot)] for slot in range(1, 7)]
         bright_colours = [ansi[str(slot)] for slot in range(9, 15)]
         self.assertEqual(len(set(listing_colours)), 6)
         self.assertEqual(len(set(bright_colours)), 6)
         for colour in (ghostty["foreground"], ghostty["bold-color"], ansi["7"],
-                       prompt["primary"], prompt["muted"], prompt["accent"],
+                       prompt["primary"], prompt["muted"],
                        *listing_colours, *bright_colours, *helix["palette"].values(),
                        *skin["frame"]["status"].values()):
             with self.subTest(colour=colour):

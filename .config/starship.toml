@@ -6,17 +6,15 @@ command_timeout = 1000
 scan_timeout = 50
 
 # The appearance helper selects one of these palettes in the installed copy.
-#   rule      rails and fill (┌ └ ─): decorative lines on the shared Nord canvas
+#   rule      rails, fill (┌ └ ─) and prompt character (❯ ❮) on the shared Nord canvas
 #   muted     readable metadata: brackets, markers, tool versions
 #   primary   values: directory, branch, failure marker
-#   accent    prompt character colour
 palette = "signal_dark"
 
 format = """\
 [┌ ](rule)$directory $git_branch $git_state$git_status\
 $fill\
-$golang$nodejs$bun$deno$python$rust$java$swift$zig$c$lua$ruby\
-$terraform$docker_context$helm$kubernetes$aws$cmd_duration$jobs\
+$kubernetes\
 $line_break\
 [└ ](rule)$character"""
 
@@ -32,9 +30,9 @@ truncate_to_repo = true
 
 # Failure adds a ✘ marker and vi normal mode flips direction (❮).
 [character]
-success_symbol = "[❯](accent bold)"
-error_symbol = "[✘ ](primary bold)[❯](accent bold)"
-vimcmd_symbol = "[❮](accent bold)"
+success_symbol = "[❯](rule)"
+error_symbol = "[✘ ](primary bold)[❯](rule)"
+vimcmd_symbol = "[❮](rule)"
 
 # =============================================================================
 # Git
@@ -64,118 +62,13 @@ format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "primary"
 
 # =============================================================================
-# Languages & Tools (right-aligned). Metadata, so muted ink; the symbol
-# identifies the tool, not a colour.
-# Symbols retain the existing vocabulary; local font coverage and cell width
-# require validation. They are distinct from the
-# tmux session/window vocabulary in ~/.config/zsh/tmux-symbols.zsh (only ⎈
-# is shared, with the same meaning: Kubernetes).
+# Kubernetes (right-aligned, shown only when an active context is set).
 # =============================================================================
-[nodejs]
-format = "[⟨](muted)[$symbol]($style)[⟩](muted) "
-symbol = "⏣"
-style = "muted"
-
-[python]
-format = "[⟨](muted)[$symbol $version(::$virtualenv)]($style)[⟩](muted) "
-symbol = "◆"
-style = "muted"
-detect_extensions = []
-python_binary = []
-
-[golang]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "▦"
-style = "muted"
-
-[rust]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "⚒"
-style = "muted"
-
-[java]
-format = "[⟨](muted)[$symbol]($style)[⟩](muted) "
-symbol = "◉"
-style = "muted"
-
-[terraform]
-format = "[⟨](muted)[$symbol]($style)[⟩](muted) "
-symbol = "△"
-style = "muted"
-
 [kubernetes]
-format = '[⟨](muted)[$symbol $context(::$namespace)]($style)[⟩](muted) '
+format = ' [⟨](muted)[$symbol $context(::$namespace)]($style)[⟩](muted)'
 symbol = "⎈"
 style = "muted"
 disabled = false
-
-[docker_context]
-format = "[⟨](muted)[$symbol]($style)[⟩](muted) "
-symbol = "◈"
-style = "muted"
-
-[bun]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "◭"
-style = "muted"
-
-[deno]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "◮"
-style = "muted"
-
-[swift]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "⟁"
-style = "muted"
-
-[zig]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "⋈"
-style = "muted"
-
-[c]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "⊕"
-style = "muted"
-
-[lua]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "☾"
-style = "muted"
-
-[ruby]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "◊"
-style = "muted"
-
-[helm]
-format = "[⟨](muted)[$symbol $version]($style)[⟩](muted) "
-symbol = "⌖"
-style = "muted"
-
-# =============================================================================
-# Status
-# =============================================================================
-[aws]
-format = '[⟨](muted)[$symbol $profile]($style)[⟩](muted) '
-symbol = "▲"
-style = "muted"
-disabled = false
-
-# Last command took 2 s or more.
-[cmd_duration]
-format = "[⟨](muted)[⧖ $duration]($style)[⟩](muted) "
-style = "muted"
-min_time = 2_000
-
-# Background jobs, with their count.
-[jobs]
-format = "[⟨](muted)[$symbol$number]($style)[⟩](muted) "
-symbol = "⚙ "
-style = "muted"
-number_threshold = 1
-symbol_threshold = 1
 
 # =============================================================================
 # Signal palettes; action ink follows the appearance.
@@ -185,10 +78,8 @@ symbol_threshold = 1
 primary = "#F2F2F2"
 muted = "#A0A0A0"
 rule = "#8A8A8A"
-accent = "#88D8DE"
 
 [palettes.signal_light]  # light appearance
 primary = "#646464"
 muted = "#646464"
 rule = "#A6AFBC"
-accent = "#646464"
