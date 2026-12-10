@@ -14,6 +14,7 @@ palette = "signal_dark"
 format = """\
 [┌ ](rule)$directory $git_branch $git_state$git_status\
 $fill\
+$python\
 $kubernetes\
 $line_break\
 [└ ](rule)$character"""
@@ -60,6 +61,18 @@ stashed = "[*](muted) "
 [git_state]
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 style = "primary"
+
+# =============================================================================
+# Python venv (right-aligned, shown only while a virtualenv is active).
+# Empty detect lists stop it appearing in every folder with a .py file.
+# =============================================================================
+[python]
+format = ' [⟨](muted)[$symbol $virtualenv]($style)[⟩](muted)'
+symbol = "⌬"
+style = "muted"
+detect_extensions = []
+detect_files = []
+detect_folders = []
 
 # =============================================================================
 # Kubernetes (right-aligned, shown only when an active context is set).
